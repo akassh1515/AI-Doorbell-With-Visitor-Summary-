@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Doorbell: Live Detection</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; text-align: center; margin: 0; padding: 0; }
+        .header { background-color: #007bff; color: white; padding: 30px 0; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        h1 { margin: 0; font-size: 2.5em; }
+        .container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .video-box { border: 8px solid #333; border-radius: 12px; display: inline-block; margin: 20px 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); overflow: hidden; }
+        #video-stream { width: 100%; height: auto; display: block; }
+        #scan-button { background-color: #28a745; color: white; border: none; padding: 15px 40px; font-size: 1.3em; border-radius: 8px; cursor: pointer; transition: background-color 0.3s, transform 0.1s; margin-bottom: 20px; }
+        #scan-button:hover { background-color: #218838; transform: translateY(-2px); }
+        #scan-button:disabled { background-color: #6c757d; cursor: not-allowed; }
+        
+        #results-area { background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); padding: 25px; width: 100%; text-align: left; }
+        #scan-output { font-size: 1.1em; }
+        .result-item { margin: 10px 0; border-bottom: 1px dashed #eee; padding-bottom: 10px; }
+        #results-image { max-width: 100%; height: auto; border-radius: 5px; margin-top: 15px; border: 1px solid #ccc; }
+        .status-message { color: #17a2b8; font-weight: bold; }
+        .emotion-tag { display: inline-block; padding: 4px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
+        .Happy { background-color: #d4edda; color: #155724; }
+        .Neutral { background-color: #cfe2ff; color: #0747a6; }
+        .Sad { background-color: #f8d7da; color: #721c24; }
+        /* Add more emotion classes here for aesthetics */
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔔 AI DOORBELL LIVE DEMONSTRATION</h1>
+        <p>Real-time Face Recognition & Emotion Analysis with SMS Integration</p>
+    </div>
+
+    <div class="container">
+        <div class="video-box">
+            <img id="video-stream" src="{{ url_for('video_feed') }}" width="640" height="480" alt="Live Camera Feed">
+        </div>
+
+        <button id="scan-button">Trigger Doorbell Scan (Press 'S')</button>
+        
+        <div id="results-area">
+            <h2>Latest Scan Results (Log)</h2>
+            <div id="scan-output">
+                <p class="status-message">Awaiting trigger. Click the button to analyze the current frame.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('scan-button').addEventListener('click', async () => {
+            const button = document.getElementById('scan-button');
+            const output = document.getElementById('scan-output');
+            
+            output.innerHTML = '<p class="status-message">Analyzing frame... This may take a few moments...</p>';
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/trigger_scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const emotionClass = data.emotion.replace(/\s/g, ''); // Remove spaces for CSS class
+                    
+                    output.innerHTML = `
+                        <div class="result-item"><strong>Time:</strong> ${data.timestamp}</div>
+                        <div class="result-item"><strong>Visitor:</strong> ${data.visitor}</div>
+                        <div class="result-item">
+                            <strong>Emotion:</strong> 
+                            <span class="emotion-tag ${emotionClass}">${data.emotion}</span>
+                        </div>
+                        <div class="result-item" style="color: green;">Logged, Summary Updated, and SMS Alert Sent!</div>
+                        <div class="result-item">
+                            <strong>Snapshot:</strong>
+                            <img id="results-image" src="${data.image_url}?${new Date().getTime()}" alt="Visitor Snapshot">
+                        </div>
+                    `;
+                } else {
+                    output.innerHTML = `<p style="color: red;">ERROR: ${data.message}</p>`;
+                }
+            } catch (error) {
+                output.innerHTML = `<p style="color: red;">An error occurred during analysis: ${error}</p>`;
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
