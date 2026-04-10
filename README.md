@@ -1,97 +1,129 @@
-🔔 AI Doorbell with Visitor Summary
-📌 Overview
+# 🔔 AI Doorbell with Visitor Summary
 
-The AI Doorbell with Visitor Summary is a smart surveillance system that detects visitors at the door using a camera and generates a summary of their activity. It enhances home security by combining computer vision, real-time detection, and notification systems.
+An intelligent doorbell system that uses **Artificial Intelligence and Computer Vision** to detect visitors, capture their images, and send real-time notifications with a summarized log.
 
-This project uses AI/ML techniques to identify human presence, capture images/videos, and notify the user with a summary of the visitor.
-🚀 Features
-🎥 Real-time visitor detection using webcam/CCTV
-🧠 AI-based human recognition (face/object detection)
-📸 Automatic image capture of visitors
-📝 Visitor summary generation
-📩 SMS/notification alerts (via Twilio or similar services)
-🕒 Timestamp logging of each visit
-🔒 Improves home security and monitoring
+---
 
-Tech Stack
-Programming Language: Python
-Libraries & Frameworks:
-OpenCV (Computer Vision)
-NumPy
-TensorFlow / Keras (if used)
-Flask / FastAPI (for web deployment)
-APIs:
-Twilio (for SMS alerts)
-Tools:
-VS Code
-Git & GitHub 
+## 📌 Overview
 
-Project Structure
+The **AI Doorbell with Visitor Summary** is a smart security solution designed to automate visitor monitoring. It uses a camera to detect motion and human presence, captures images, and notifies the user with relevant details.
+
+This project demonstrates the practical use of **AI in real-world surveillance systems**.
+
+---
+
+## 🚀 Key Features
+
+- 🎥 Real-time visitor detection using webcam
+- 🧠 AI-based human detection (Computer Vision)
+- 📸 Automatic image capture
+- 📝 Visitor activity summary generation
+- 📩 SMS alerts using Twilio API
+- 🕒 Timestamp-based logging system
+- 🔒 Enhances home/office security
+
+---
+
+## 🛠️ Tech Stack
+
+### 👨‍💻 Programming Language
+- Python
+
+### 📚 Libraries & Frameworks
+- OpenCV (for image processing)
+- NumPy (for numerical operations)
+- TensorFlow / Keras *(if used for model)*
+- Flask / FastAPI *(optional for deployment)*
+
+### 🔌 Tools & APIs
+- Twilio API (for SMS notifications)
+- Git & GitHub
+- VS Code
+
+---
+
+## 📂 Project Structure
 AI-Doorbell-With-Visitor-Summary/
 │
-├── models/                # Trained AI models
-├── images/                # Captured visitor images
-├── logs/                  # Visitor logs and summaries
-├── app.py                 # Main application file
-├── detect.py              # Detection logic
-├── notify.py              # Notification system (Twilio)
-├── requirements.txt       # Dependencies
-└── README.md              # Project documentation
+├── models/ # Trained ML models
+├── images/ # Captured visitor images
+├── logs/ # Visitor logs and summaries
+├── app.py # Main application file
+├── detect.py # Detection logic
+├── notify.py # Notification (Twilio)
+├── requirements.txt # Project dependencies
+└── README.md # Documentation
 
-Installation & Setup
-1️⃣ Clone the Repository
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+```bash
 git clone https://github.com/your-username/AI-Doorbell-With-Visitor-Summary.git
 cd AI-Doorbell-With-Visitor-Summary
-
-Install Dependencies
+2. Install Dependencies
 pip install -r requirements.txt
 
-Configure Twilio (Optional)
+3. Configure Twilio (Optional)
 Create an account on Twilio
 Get your Account SID and Auth Token
-Update them in your notify.py file
+Add them in notify.py
 
-How to Run
-python app.py
-The webcam will start automatically
-The system will detect visitors
-Images will be saved and notifications will be sent
+▶️ How to Run
+python main_doorbell.py
+
+After running:
+
+Webcam will start
+Visitors will be detected automatically
+Images will be saved
+Notifications will be sent (if configured)
 
 🧠 Working Principle
-The camera continuously captures video frames
-AI model processes frames to detect human presence
-If a visitor is detected:
+The system continuously captures video through a camera
+Each frame is processed using OpenCV
+AI model detects human presence
+On detection:
 Image is captured
-Timestamp is recorded
+Time is recorded
 Summary is generated
 Notification is sent to the user
 
-📊 Use Cases
-Smart home security system
-Office entry monitoring
-Visitor tracking in restricted areas
-Automated surveillance system
+📊 Applications
+🏠 Smart Home Security System
+🏢 Office Entry Monitoring
+🔐 Restricted Area Surveillance
+📹 Automated Visitor Logging
 
-🔮 Future Improvements
-Face recognition for known/unknown visitors
-Mobile app integration
-Cloud storage for logs
-Voice assistant integration
-Real-time video streaming dashboard
-
+🔮 Future Enhancements
+Face Recognition (Identify known/unknown persons)
+Cloud Storage Integration
+Mobile Application Support
+Live Video Streaming Dashboard
+Voice Assistant Integration
 🤝 Contributing
 
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
+Contributions are welcome!
+
+Steps:
+
+Fork the repository
+Create a new branch (feature-name)
+Commit your changes
+Push to your branch
+Create a Pull Request
+
 📜 License
 
-This project is open-source and available under the MIT License.
+This project is licensed under the MIT License.
 
 👨‍💻 Author
 
 Aakash Singh
-B.Tech Student | AI & ML Enthusiast
+B.Tech Student | AI/ML Enthusiast
 
-⭐ Acknowledgement
-OpenCV community
-Twilio API
-Python open-source libraries
+⭐ Support
+
+If you found this project useful, please give it a ⭐ on GitHub!
